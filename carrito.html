@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Carrito - ShopYou</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/producto.css">
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html">
+            <h1>ShopYou</h1>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="#">Productos</a></li>
+                <li><a href="#">Ofertas</a></li>
+                <li><a href="#">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="carrito-container">
+
+        <h2>Tu carrito</h2>
+
+        <div id="carrito-items"></div>
+
+        <div class="carrito-resumen">
+            <h3>Total: <span id="carrito-total">$0.00</span></h3>
+
+            <button class="checkout-btn" id="btn-checkout">Proceder al pago</button>
+            <button class="vaciar-btn" onclick="clearCart(); renderCart();">Vaciar carrito</button>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>© 2025 ShopYou | Todos los derechos reservados</p>
+    </footer>
+
+    <script src="js/cart.js"></script>
+
+    <script>
+        function renderCart() {
+            const cart = getCart();
+            const cont = document.getElementById("carrito-items");
+            cont.innerHTML = "";
+
+            if (cart.length === 0) {
+                cont.innerHTML = "<p>Tu carrito está vacío</p>";
+                document.getElementById("carrito-total").textContent = "$0.00";
+                return;
+            }
+
+            let total = 0;
+
+            cart.forEach(item => {
+                total += item.precio * item.quantity;
+
+                const div = document.createElement("div");
+                div.classList.add("carrito-item");
+
+                div.innerHTML = `
+                <img src="${item.imagen}" alt="${item.nombre}">
+                <div>
+                    <h4>${item.nombre}</h4>
+                    <p>Precio: $${item.precio}</p>
+                    <div class="cantidad-control">
+                        <button onclick="updateQuantity(${item.id}, ${item.quantity - 1}); renderCart();">-</button>
+                        <span>${item.quantity}</span>
+                        <button onclick="updateQuantity(${item.id}, ${item.quantity + 1}); renderCart();">+</button>
+                    </div>
+                    <button class="eliminar" onclick="removeFromCart(${item.id}); renderCart();">Eliminar</button>
+                </div>
+            `;
+
+                cont.appendChild(div);
+            });
+
+            document.getElementById("carrito-total").textContent = "$" + total.toFixed(2);
+        }
+
+        renderCart();
+
+        document.getElementById("btn-checkout").addEventListener("click", () => {
+            // proteger ruta
+            if (!localStorage.getItem("shopyou_user")) {
+                alert("Debes iniciar sesión para proceder al pago.");
+                window.location.href = "login.html";
+                return;
+            }
+
+            window.location.href = "checkout.html";
+        });
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const user = localStorage.getItem("shopyou_user");
+            const role = localStorage.getItem("shopyou_role");
+
+            const btnLogin = document.getElementById("btn-login");
+            const btnLogout = document.getElementById("btn-logout");
+            const btnAdmin = document.getElementById("btn-admin");
+
+            if (user) {
+                if (btnLogin) btnLogin.style.display = "none";
+                if (btnLogout) btnLogout.style.display = "block";
+
+                if (btnLogout) {
+                    btnLogout.addEventListener("click", () => {
+                        localStorage.removeItem("shopyou_user");
+                        localStorage.removeItem("shopyou_role");
+                        alert("Sesión cerrada");
+                        window.location.reload();
+                    });
+                }
+
+                // Mostrar botón admin SOLO si rol = admin
+                if (role === "admin" && btnAdmin) {
+                    btnAdmin.style.display = "block";
+                }
+            }
+        });
+
+    </script>
+
+</body>
+
+</html>

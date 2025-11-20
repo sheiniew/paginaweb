@@ -1,0 +1,286 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", "Poppins", sans-serif;
+}
+
+body {
+    background-color: #fafafa;
+    color: #222;
+    line-height: 1.6;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 3rem;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid #e5e7eb;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+header h1 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #111;
+    letter-spacing: 0.5px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+nav a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+nav a:hover {
+    color: #0070f3;
+}
+
+.detalle-producto {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: 1100px;
+    margin: 4rem auto;
+    background: #fff;
+    border-radius: 1rem;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+.detalle-producto img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background-color: #f9fafb;
+    padding: 2rem;
+}
+
+.detalle-info {
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.detalle-info h2 {
+    font-size: 1.8rem;
+    margin-bottom: 0.8rem;
+    color: #111;
+}
+
+.precio {
+    font-size: 1.6rem;
+    color: #0070f3;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.descripcion {
+    color: #444;
+    margin-bottom: 1.5rem;
+    line-height: 1.7;
+    font-size: 1rem;
+}
+
+.especificaciones {
+    list-style: none;
+    margin-bottom: 2rem;
+}
+
+.especificaciones li {
+    margin-bottom: 0.4rem;
+    font-size: 0.95rem;
+    color: #333;
+    padding-left: 1rem;
+    position: relative;
+}
+
+.especificaciones li::before {
+    content: "•";
+    color: #0070f3;
+    position: absolute;
+    left: 0;
+}
+
+.comprar-btn {
+    background: #111;
+    color: #fff;
+    border: none;
+    padding: 0.9rem 2rem;
+    border-radius: 9999px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.25s ease;
+    align-self: flex-start;
+}
+
+.comprar-btn:hover {
+    background: #0070f3;
+    transform: translateY(-2px);
+}
+
+
+.volver-btn {
+    display: inline-block;
+    margin: 2rem auto 0;
+    text-decoration: none;
+    color: #0070f3;
+    font-weight: 600;
+    text-align: center;
+    transition: color 0.2s;
+}
+
+.volver-btn:hover {
+    color: #0059c1;
+}
+
+/* 🧾 Footer igual que index */
+footer {
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.9rem;
+    color: #666;
+    border-top: 1px solid #e5e7eb;
+    margin-top: 4rem;
+    background: #fff;
+}
+
+/* ✨ Animación */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 📱 Responsividad */
+@media (max-width: 768px) {
+    .detalle-producto {
+        grid-template-columns: 1fr;
+    }
+
+    .detalle-info {
+        padding: 2rem;
+    }
+
+    .comprar-btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+
+/* 🔙 Contenedor del botón */
+.volver-contenedor {
+    margin: 2rem 3rem 0;
+}
+
+/* 🎨 Estilo del botón de volver */
+.volver-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #f8f9fa;
+    border: 1px solid #ddd;
+    color: #333;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 0.6rem 1.4rem;
+    border-radius: 9999px;
+    cursor: pointer;
+    transition: all 0.25s ease-in-out;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.volver-btn:hover {
+    background: #0070f3;
+    color: white;
+    border-color: #0070f3;
+    transform: translateY(-2px);
+}
+
+/* ⬅️ Ícono SVG dentro del botón */
+.icono-volver {
+    width: 1.2rem;
+    height: 1.2rem;
+    stroke-width: 2.2;
+    transition: transform 0.2s ease;
+}
+
+.volver-btn:hover .icono-volver {
+    transform: translateX(-3px);
+}
+
+/* 🧮 Contenedor general */
+.unidades-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+    font-family: "Inter", sans-serif;
+}
+
+.unidades-container p {
+    font-weight: 600;
+    color: #333;
+    font-size: 0.95rem;
+    margin-bottom: 0.3rem;
+}
+
+.contador {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ddd;
+    border-radius: 9999px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.contador button {
+    width: 36px;
+    height: 36px;
+    border: none;
+    background: #f3f4f6;
+    color: #333;
+    font-size: 1.2rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.contador button:hover {
+    background: #0070f3;
+    color: white;
+    transform: scale(1.05);
+}
+
+.contador span {
+    min-width: 40px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 1rem;
+    color: #111;
+    user-select: none;
+}

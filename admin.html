@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrador | ShopYou</title>
+
+    <link rel="stylesheet" href="css/styles.css"> <!-- Tus estilos principales -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4f7fb;
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+        }
+
+        .admin-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar con estilos del sitio */
+        .sidebar {
+            width: 250px;
+            background: #ffffff;
+            border-right: 1px solid #e5e7eb;
+            padding: 2rem 1rem;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.04);
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #0070f3;
+        }
+
+        .sidebar button {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            margin-bottom: 0.7rem;
+            border-radius: 0.8rem;
+            border: 1px solid #dfe3e8;
+            background: #fff;
+            cursor: pointer;
+            text-align: left;
+            color: #333;
+            transition: 0.2s;
+            font-weight: 500;
+        }
+
+        .sidebar button:hover {
+            background: #eaf2ff;
+            border-color: #bcd4ff;
+            color: #0070f3;
+        }
+
+        /* Contenido */
+        .content {
+            flex: 1;
+            padding: 2rem;
+        }
+
+        .card {
+            background: white;
+            padding: 1.8rem;
+            border-radius: 1rem;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+
+        .card h3 {
+            margin-top: 0;
+            font-size: 1.6rem;
+            color: #222;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 0.8rem;
+            margin-top: 0.6rem;
+            border-radius: 0.6rem;
+            border: 1px solid #d1d5db;
+            background: #fafafa;
+        }
+
+        .button, .btn {
+            padding: 0.8rem 1.4rem;
+            border-radius: 9999px;
+            background: #0070f3;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.25s;
+        }
+
+        .button:hover, .btn:hover {
+            background: #0059c1;
+        }
+
+        .btn-danger {
+            background: #ef4444;
+        }
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" style="text-decoration:none;">
+        <h1>ShopYou</h1>
+    </a>
+</header>
+
+<div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>Admin</h2>
+
+        <button onclick="mostrar('dashboard')">Panel general</button>
+        <button onclick="mostrar('productos')">Productos</button>
+        <button onclick="mostrar('usuarios')">Usuarios</button>
+        <button onclick="mostrar('pedidos')">Pedidos</button>
+
+        <button onclick="logout()">Cerrar sesión</button>
+    </div>
+
+    <!-- CONTENIDO -->
+    <div class="content">
+
+        <!-- DASHBOARD -->
+        <div id="dashboard" class="seccion">
+            <div class="card">
+                <h3>Bienvenido al panel administrativo</h3>
+                <p>Administra productos, usuarios y pedidos desde un panel simple y visual.</p>
+            </div>
+        </div>
+
+        <!-- PRODUCTOS -->
+        <div id="productos" class="seccion" style="display:none;">
+            <div class="card">
+                <h3>Agregar producto</h3>
+
+                <input type="text" id="nombre" placeholder="Nombre del producto">
+                <input type="number" id="precio" placeholder="Precio">
+                <input type="text" id="imagen" placeholder="URL de imagen">
+
+                <button class="btn" onclick="agregarProducto()">Agregar producto</button>
+            </div>
+
+            <div class="card">
+                <h3>Productos registrados</h3>
+                <div id="listaProductos"></div>
+            </div>
+        </div>
+
+        <!-- USUARIOS -->
+        <div id="usuarios" class="seccion" style="display:none;">
+            <div class="card">
+                <h3>Usuarios registrados</h3>
+
+                <div class="card">
+                    <p><strong>Email:</strong> admin@shopyou.com</p>
+                    <p><strong>Rol:</strong> Administrador</p>
+                </div>
+
+                <div class="card">
+                    <p><strong>Email:</strong> cliente@shopyou.com</p>
+                    <p><strong>Rol:</strong> Cliente</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- PEDIDOS -->
+        <div id="pedidos" class="seccion" style="display:none;">
+            <div class="card">
+                <h3>Pedidos</h3>
+                <p>Simulación de ejemplo. Conectable a backend.</p>
+
+                <div class="card">
+                    <p><strong>Pedido #1</strong></p>
+                    <p>Cliente: cliente@shopyou.com</p>
+                    <p>Estado: En preparación</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+/* PROTEGER PANEL */
+if (localStorage.getItem("shopyou_role") !== "admin") {
+    alert("Acceso restringido. Solo administradores.");
+    window.location.href = "index.html";
+}
+
+/* Mostrar secciones */
+function mostrar(id) {
+    document.querySelectorAll(".seccion").forEach(sec => sec.style.display = "none");
+    document.getElementById(id).style.display = "block";
+}
+
+/* Cerrar sesión */
+function logout() {
+    localStorage.removeItem("shopyou_user");
+    localStorage.removeItem("shopyou_role");
+    alert("Sesión cerrada");
+    window.location.href = "index.html";
+}
+
+/* CRUD con LocalStorage */
+let productos = JSON.parse(localStorage.getItem("admin_products")) || [];
+
+function renderProductos() {
+    const cont = document.getElementById("listaProductos");
+    cont.innerHTML = "";
+
+    productos.forEach((p, index) => {
+        cont.innerHTML += `
+            <div class="card">
+                <p><strong>${p.nombre}</strong></p>
+                <p>Precio: $${p.precio}</p>
+                <img src="${p.imagen}" width="120" style="border-radius:8px;">
+                <br><br>
+                <button class="btn-danger" onclick="eliminarProducto(${index})">Eliminar</button>
+            </div>
+        `;
+    });
+}
+
+function agregarProducto() {
+    const nombre = document.getElementById("nombre").value.trim();
+    const precio = document.getElementById("precio").value.trim();
+    const imagen = document.getElementById("imagen").value.trim();
+
+    if (!nombre || !precio || !imagen) {
+        alert("Completa todos los campos");
+        return;
+    }
+
+    productos.push({nombre, precio, imagen});
+    localStorage.setItem("admin_products", JSON.stringify(productos));
+
+    renderProductos();
+    alert("Producto agregado correctamente");
+}
+
+function eliminarProducto(i) {
+    productos.splice(i, 1);
+    localStorage.setItem("admin_products", JSON.stringify(productos));
+    renderProductos();
+    alert("Producto eliminado");
+}
+
+renderProductos();
+</script>
+
+</body>
+</html>

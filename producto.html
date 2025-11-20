@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/producto.css">
+    <link rel="stylesheet" href="css/styles.css">
+
+</head>
+
+<body>
+    <header>
+        <a href="#" style="text-decoration: none;">
+            <h1>ShopYou</h1>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="#">Inicio</a></li>
+                <li><a href="#">Productos</a></li>
+                <li><a href="#">Ofertas</a></li>
+                <li><a href="#">Contacto</a></li>
+                <li><a class="button" href="login.html" id="btn-login">Iniciar sesión</a></li>
+                <li><a href="#" id="btn-logout" style="display:none;">Cerrar sesión</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="volver-contenedor">
+        <button class="volver-btn" onclick="window.location.href='index.html'">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icono-volver" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+            </svg>
+            Volver a la tienda
+        </button>
+    </div>
+
+
+    <main class="detalle">
+        <div id="detalle-producto" class="detalle-container">
+        </div>
+    </main>
+    <footer>
+        <p>© 2025 ShopYou | Todos los derechos reservados</p>
+    </footer>
+
+
+</body>
+
+<script src="js/cart.js"></script>
+<script>
+    const productos = [
+        {
+            "id": 1,
+            "nombre": "Audífonos Inalámbricos Gaming HyperSound X100",
+            "precio": 89.99,
+            "descripcion": "Audífonos inalámbricos de alta fidelidad con sonido envolvente 7.1, perfectos para sesiones de juego intensas.",
+            "especificaciones": [
+                "Conectividad inalámbrica 2.4GHz",
+                "Sonido envolvente 7.1",
+                "Micrófono desmontable con cancelación de ruido",
+                "Batería de hasta 20 horas",
+                "Compatibilidad con PC, PS5 y Xbox"
+            ],
+            "imagen": "img/audifonos.jpg"
+        },
+        {
+            "id": 2,
+            "nombre": "Teclado Gamer RGB Mecánico Titan K5",
+            "precio": 74.89,
+            "descripcion": "Teclado mecánico RGB con switches de alto rendimiento y personalización completa para gamers exigentes.",
+            "especificaciones": [
+                "Switches mecánicos tipo Red",
+                "Iluminación RGB personalizable por tecla",
+                "Anti-ghosting y N-Key Rollover",
+                "Reposamuñecas desmontable",
+                "Software de configuración incluido"
+            ],
+            "imagen": "img/teclado.jpg"
+        },
+        {
+            "id": 3,
+            "nombre": "Mouse RGB Logitech G203 Lightsync",
+            "precio": 39.99,
+            "descripcion": "Mouse gaming de alto rendimiento con sensor preciso y luces RGB sincronizadas con el juego.",
+            "especificaciones": [
+                "Sensor de 8000 DPI",
+                "Iluminación RGB Lightsync",
+                "6 botones programables",
+                "Diseño ambidiestro",
+                "Compatible con Logitech G HUB"
+            ],
+            "imagen": "img/mouse.webp"
+        }
+    ]
+
+    const params = new URLSearchParams(window.location.search)
+    const id = parseInt(params.get("id"))
+    const producto = productos.find(p => p.id === id)
+
+    if (producto) {
+        const contenedor = document.getElementById("detalle-producto")
+
+        contenedor.innerHTML = `
+         <div class="detalle-producto">
+        <img src="${producto.imagen}" alt="${producto.nombre}">
+        <div class="detalle-info">
+          <h2>${producto.nombre}</h2>
+          <p class="precio">$${producto.precio}</p>
+          <p class="descripcion">${producto.descripcion}</p>
+          <ul class="especificaciones">
+            ${producto.especificaciones.map(e => `<li>${e}</li>`).join("")}
+          </ul>
+          <div class="unidades-container">
+  <p>Cantidad</p>
+  <div class="contador">
+    <button id="menos">−</button>
+    <span id="unidades">1</span>
+    <button id="mas">+</button>
+  </div>
+</div>
+
+          <button class="comprar-btn" id="agregar-carrito-btn">Agregar al carrito</button>
+        </div>
+
+    </div>
+        `
+    }
+
+    const botonRestar = document.querySelector("#menos")
+    const botonSumar = document.querySelector("#mas")
+    const contadorUnidades = document.querySelector("#unidades")
+    const valor = parseInt(contadorUnidades.textContent)
+    botonRestar.addEventListener("click", () => {
+        if (contadorUnidades.textContent == 1) return
+        contadorUnidades.textContent--
+    })
+    botonSumar.addEventListener("click", () => {
+        contadorUnidades.textContent++
+    })
+
+    document.addEventListener("DOMContentLoaded", () => {
+        const btnAgregar = document.getElementById("agregar-carrito-btn");
+
+        btnAgregar.addEventListener("click", () => {
+            const cantidad = parseInt(document.getElementById("unidades").textContent);
+
+            addToCart(producto, cantidad);
+
+            alert("Producto agregado al carrito correctamente!");
+
+            window.location.href = "carrito.html";
+        });
+    });
+
+
+    document.addEventListener("DOMContentLoaded", () => {
+        const user = localStorage.getItem("shopyou_user");
+        const btnLogin = document.getElementById("btn-login");
+
+        if (user && btnLogin) {
+            btnLogin.style.display = "none";
+        }
+    });
+
+    const btnLogout = document.getElementById("btn-logout");
+
+    if (user) {
+        if (btnLogin) btnLogin.style.display = "none";
+        if (btnLogout) {
+            btnLogout.style.display = "block";
+            btnLogout.addEventListener("click", () => {
+                localStorage.removeItem("shopyou_user");
+                alert("Sesión cerrada.");
+                window.location.reload();
+            });
+        }
+    }
+
+</script>
+
+
+
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compra Exitosa - ShopYou</title>
+    <link rel="stylesheet" href="css/styles.css">
+
+    <style>
+        .confirmacion-container {
+            max-width: 600px;
+            margin: 5rem auto;
+            text-align: center;
+            background: #fff;
+            padding: 2.5rem;
+            border-radius: 1.2rem;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+            animation: fadeIn 0.7s ease-in-out;
+        }
+
+        .confirmacion-container h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #0070f3;
+        }
+
+        .confirmacion-container p {
+            color: #444;
+            font-size: 1.1rem;
+        }
+
+        .btn-volver {
+            margin-top: 2rem;
+            padding: 0.9rem 2rem;
+            background: #0070f3;
+            color: white;
+            text-decoration: none;
+            border-radius: 9999px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .btn-volver:hover {
+            background: #0059c1;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(10px);}
+            to   {opacity: 1; transform: translateY(0);}
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" style="text-decoration:none;">
+        <h1>ShopYou</h1>
+    </a>
+</header>
+
+<div class="confirmacion-container">
+    <h2>¡Compra realizada con éxito!</h2>
+    <p>Gracias por tu compra. Tu pedido ha sido procesado correctamente.</p>
+    <p>En unos momentos recibirás un correo con la información del pedido.</p>
+
+    <a href="index.html" class="btn-volver">Volver a la tienda</a>
+</div>
+
+<footer>
+    <p>© 2025 ShopYou | Todos los derechos reservados</p>
+</footer>
+
+</body>
+</html>
